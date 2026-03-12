@@ -19,6 +19,7 @@ public class AppZygotePreload implements ZygotePreload {
 
     @Override
     public void doPreload(@NonNull ApplicationInfo appInfo) {
+        System.loadLibrary("kernelsu");
         File f = new File(appInfo.nativeLibraryDir, "libksud.so");
         try {
             var uid = Os.getuid();
